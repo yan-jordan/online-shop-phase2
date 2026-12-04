@@ -1,0 +1,17 @@
+digraph G {
+  graph [bgcolor="white", pad=.23, rankdir=TB, nodesep=.35, ranksep=.48, fontname="Tahoma"];
+  node [shape=box, style="rounded,filled", fillcolor="#edf5f5", color="#3a6772", fontname="Tahoma", fontsize=12, margin=".18,.11"];
+  edge [fontname="Tahoma", fontsize=10, color="#345960", fontcolor="#334d55"];
+
+  GUI [label="«مؤلفه»\nرابط گرافیکی\nSwing"];
+  CLI [label="«مؤلفه»\nرابط خط فرمان\nCLI"];
+  Services [label="«مؤلفه»\nسرویس‌های کاربردی"];
+  Domain [label="«مؤلفه»\nمدل دامنه"];
+  Gateway [label="«مؤلفه»\nدرگاه آزمایشی پرداخت\nDemoPaymentGateway"];
+  Memory [label="داده‌های درون حافظه"];
+  GUI -> Services; CLI -> Services;
+  Services -> Domain;
+  Services -> Gateway [label="PaymentGateway"];
+  Services -> Memory;
+
+}

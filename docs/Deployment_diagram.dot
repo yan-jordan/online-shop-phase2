@@ -1,0 +1,22 @@
+digraph G {
+  graph [bgcolor="white", pad=.23, rankdir=TB, nodesep=.35, ranksep=.48, fontname="Tahoma"];
+  node [shape=box, style="rounded,filled", fillcolor="#edf5f5", color="#3a6772", fontname="Tahoma", fontsize=12, margin=".18,.11"];
+  edge [fontname="Tahoma", fontsize=10, color="#345960", fontcolor="#334d55"];
+
+  subgraph cluster_pc {
+    label="«دستگاه» رایانهٔ کاربر";
+    fontcolor="#234b55";
+    color="#80a3aa";
+    subgraph cluster_jvm {
+      label="«محیط اجرا» ماشین مجازی جاوا ۱۷ یا بالاتر";
+      fontcolor="#234b55";
+      color="#80a3aa";
+      app [label="«فراورده» کلاس‌های کامپایل‌شده\nرابط گرافیکی یا خط فرمان"];
+      mem [label="حافظهٔ فرایند\nداده‌ها و درگاه آزمایشی"];
+      app -> mem;
+    }
+    assets [label="«فراورده» تصویر محلی محصول\nassets/products/java-book.jpg"];
+    app -> assets;
+  }
+
+}
