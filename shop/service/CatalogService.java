@@ -7,14 +7,21 @@ import shop.model.ProductFilter;
 import shop.model.SortOrder;
 
 public final class CatalogService {
-    private final ProductService products;
-    private final ReviewService reviews;
-    private final OrderService orders;
+    private final ProductSearch products;
+    private final RatingReader reviews;
+    private final SalesMetrics orders;
+    private final java.util.Map<SortOrder, Comparator<Product>> strategies;
 
-    public CatalogService(ProductService products, ReviewService reviews, OrderService orders) {
+    public CatalogService(ProductSearch products, RatingReader reviews, SalesMetrics orders) {
         this.products = products;
         this.reviews = reviews;
         this.orders = orders;
+        strategies = java.util.Map.of(
+            SortOrder.CHEAPEST, Comparator.comparing(p -> p.getDetails().price().amount()),
+            SortOrder.MOST_EXPENSIVE, Comparator.comparing((Product p) -> p.getDetails().price().amount()).reversed(),
+            SortOrder.NEWEST, Comparator.comparingLong(Product::getCreatedOrder).reversed(),
+            SortOrder.POPULAR, Comparator.comparingInt((Product p) -> orders.soldQuantity(p.getId())).reversed(),
+            SortOrder.TOP_RATED, Comparator.comparingDouble((Product p) -> reviews.averageRating(p.getId())).reversed());
     }
 
     public List<Product> browse(ProductFilter filter, SortOrder sortOrder) {
@@ -22,16 +29,7 @@ public final class CatalogService {
         if (filter.minRating() != null) {
             result.removeIf(product -> reviews.averageRating(product.getId()) < filter.minRating());
         }
-        Comparator<Product> comparator = switch (sortOrder) {
-            case CHEAPEST -> Comparator.comparing(product -> product.getDetails().price().amount());
-            case MOST_EXPENSIVE -> Comparator.comparing(
-                    (Product product) -> product.getDetails().price().amount()).reversed();
-            case NEWEST -> Comparator.comparingLong(Product::getCreatedOrder).reversed();
-            case POPULAR -> Comparator.comparingInt(
-                    (Product product) -> orders.soldQuantity(product.getId())).reversed();
-            case TOP_RATED -> Comparator.comparingDouble(
-                    (Product product) -> reviews.averageRating(product.getId())).reversed();
-        };
+        Comparator<Product> comparator = strategies.get(sortOrder);
         result.sort(comparator);
         return List.copyOf(result);
     }

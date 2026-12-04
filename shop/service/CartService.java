@@ -11,12 +11,12 @@ import shop.model.Money;
 import shop.model.OrderItem;
 import shop.model.Product;
 
-public final class CartService {
+public final class CartService implements CheckoutItems {
     private final Map<String, Cart> carts = new HashMap<>();
-    private final UserService users;
-    private final ProductService products;
+    private final CurrentUser users;
+    private final ProductReader products;
 
-    public CartService(UserService users, ProductService products) {
+    public CartService(CurrentUser users, ProductReader products) {
         this.users = users;
         this.products = products;
     }

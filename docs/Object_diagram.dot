@@ -1,0 +1,17 @@
+digraph G {
+  graph [bgcolor="white", pad=.23, rankdir=TB, nodesep=.35, ranksep=.48, fontname="Tahoma"];
+  node [shape=box, style="rounded,filled", fillcolor="#edf5f5", color="#3a6772", fontname="Tahoma", fontsize=12, margin=".18,.11"];
+  edge [fontname="Tahoma", fontsize=10, color="#345960", fontcolor="#334d55"];
+
+  u [label="u1 : User\nنقش مشتری"];
+  c [label="c1 : Cart\nتعداد: ۲ عدد"];
+  p [label="p1 : Product\nموجودی: ۱۰ عدد"];
+  o [label="o1 : Order\nوضعیت: پرداخت‌شده\nجمع: ۲۰۰"];
+  i [label="i1 : OrderItem\nتعداد: ۲ عدد\nقیمت واحد: ۱۰۰"];
+  a [label="a1 : Address\nشهر: تهران"];
+  t [label="t1 : Payment\nپرداخت موفق\nمبلغ: ۲۰۰"];
+  u -> c; u -> o; o -> i; o -> a;
+  i -> p [label="شناسهٔ محصول"];
+  t -> o [label="شناسهٔ سفارش"];
+
+}
