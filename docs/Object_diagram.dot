@@ -1,1 +1,17 @@
-digraph G { graph [bgcolor="white",pad=.25,rankdir=TB]; node [shape=box,style="rounded,filled",fillcolor="#edf4f6",fontname="DejaVu Sans",fontsize=11]; edge [fontname="DejaVu Sans",fontsize=9]; u [label="u1 : User\nrole = CUSTOMER"]; c [label="c1 : Cart\nquantity = 2"]; p [label="p1 : Product\nstock = 10"]; o [label="o1 : Order\nstatus = PAID\ntotal = 200"]; i [label="i1 : OrderItem\nquantity = 2\nunit price = 100"]; a [label="a1 : Address\ncity = Tehran"]; t [label="t1 : Payment\nstatus = SUCCESS\namount = 200"]; u -> c; u -> o; o -> i; o -> a; i -> p [label="productId"]; t -> o [label="orderId"]; }
+digraph G {
+  graph [bgcolor="white", pad=.23, rankdir=TB, nodesep=.35, ranksep=.48, fontname="Tahoma"];
+  node [shape=box, style="rounded,filled", fillcolor="#edf5f5", color="#3a6772", fontname="Tahoma", fontsize=12, margin=".18,.11"];
+  edge [fontname="Tahoma", fontsize=10, color="#345960", fontcolor="#334d55"];
+
+  u [label="u1 : User\nنقش مشتری"];
+  c [label="c1 : Cart\nتعداد: ۲ عدد"];
+  p [label="p1 : Product\nموجودی: ۱۰ عدد"];
+  o [label="o1 : Order\nوضعیت: پرداخت‌شده\nجمع: ۲۰۰"];
+  i [label="i1 : OrderItem\nتعداد: ۲ عدد\nقیمت واحد: ۱۰۰"];
+  a [label="a1 : Address\nشهر: تهران"];
+  t [label="t1 : Payment\nپرداخت موفق\nمبلغ: ۲۰۰"];
+  u -> c; u -> o; o -> i; o -> a;
+  i -> p [label="شناسهٔ محصول"];
+  t -> o [label="شناسهٔ سفارش"];
+
+}

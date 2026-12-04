@@ -1,1 +1,35 @@
-digraph G { graph [bgcolor="white",pad=.25,rankdir=TB]; node [shape=box,style="rounded,filled",fillcolor="#edf4f6",fontname="DejaVu Sans",fontsize=11]; edge [fontname="DejaVu Sans",fontsize=9]; start [shape=circle,label=""]; end [shape=doublecircle,label=""]; start -> login -> address -> checkout -> valid; valid [shape=diamond,label="Cart nonempty and available?"]; valid -> error [label="no"]; error -> end; valid -> pending [label="yes"]; pending -> pay -> verify; verify [shape=diamond,label="Matching amount, ID and unique result?"]; verify -> error [label="no"]; verify -> success [label="yes"]; success [shape=diamond,label="SUCCESS?"]; success -> paid [label="yes"]; success -> failed [label="no"]; failed -> pay [label="retry"]; failed -> end [label="stop"]; paid -> end; }
+digraph G {
+  graph [bgcolor="white", pad=.23, rankdir=TB, nodesep=.35, ranksep=.48, fontname="Tahoma"];
+  node [shape=box, style="rounded,filled", fillcolor="#edf5f5", color="#3a6772", fontname="Tahoma", fontsize=12, margin=".18,.11"];
+  edge [fontname="Tahoma", fontsize=10, color="#345960", fontcolor="#334d55"];
+
+  start [shape=circle, width=.14, fixedsize=true, style=filled, fillcolor="#345960", label=""];
+  end [shape=doublecircle, width=.19, fixedsize=true, style=filled, fillcolor="#345960", label=""];
+  checkout [label="ورود، انتخاب نشانی و ثبت سفارش"];
+  available [shape=diamond, style=filled, label="سبد معتبر است؟"];
+  pending [label="ایجاد سفارش در انتظار پرداخت"];
+  pay [label="درخواست پرداخت"];
+  authorized [shape=diamond, style=filled, label="سفارش متعلق به کاربر و قابل پرداخت است؟"];
+  gateway [label="فراخوانی درگاه شبیه‌سازی‌شده"];
+  valid [shape=diamond, style=filled, label="پاسخ درگاه معتبر است؟"];
+  success [shape=diamond, style=filled, label="پرداخت موفق است؟"];
+  paid [label="ثبت نتیجه و تغییر وضعیت به پرداخت‌شده"];
+  failed [label="ثبت خطا و حفظ وضعیت در انتظار"];
+  error [label="رد عملیات و نمایش خطا"];
+  start -> checkout -> available;
+  available -> pending [label="بله"];
+  available -> error [label="خیر"];
+  pending -> pay -> authorized;
+  authorized -> gateway [label="بله"];
+  authorized -> error [label="خیر"];
+  gateway -> valid;
+  valid -> success [label="بله"];
+  valid -> error [label="خیر"];
+  success -> paid [label="بله"];
+  success -> failed [label="خیر"];
+  failed -> pay [label="تلاش دوباره",constraint=false];
+  failed -> end [label="پایان"];
+  paid -> end;
+  error -> end;
+
+}
