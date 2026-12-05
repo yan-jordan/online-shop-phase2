@@ -8,7 +8,7 @@ import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 import shop.model.Checks;
 
-public final class PasswordService {
+public final class PasswordService implements PasswordHasher {
     private static final int ITERATIONS = 65536;
     private static final int KEY_LENGTH = 256;
     private final SecureRandom random = new SecureRandom();

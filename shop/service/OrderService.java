@@ -14,18 +14,16 @@ import shop.model.OrderStatus;
 import shop.model.Payment;
 import shop.model.PaymentStatus;
 
-public final class OrderService {
+public final class OrderService implements PurchaseHistory, SalesMetrics {
     private final Map<String, Order> orders = new LinkedHashMap<>();
-    private final List<Payment> payments = new ArrayList<>();
-    private final Set<String> processedPayments = new HashSet<>();
     private final UserService users;
-    private final CartService carts;
-    private final PaymentGateway gateway;
+    private final CheckoutItems carts;
+    private final PaymentProcessor processor;
 
-    public OrderService(UserService users, CartService carts, PaymentGateway gateway) {
+    public OrderService(UserService users, CheckoutItems carts, PaymentGateway gateway) {
         this.users = users;
         this.carts = carts;
-        this.gateway = gateway;
+        this.processor = new PaymentProcessor(gateway);
     }
 
     public Order placeOrder(String addressId) {
@@ -46,23 +44,7 @@ public final class OrderService {
 
     public Payment pay(String orderId) {
         Order order = getOwnOrder(orderId);
-        if (order.getStatus() == OrderStatus.PAID) {
-            throw new IllegalStateException("Order already paid");
-        }
-        Payment payment = gateway.pay(orderId, order.getTotal());
-        if (payment == null || !payment.orderId().equals(orderId)
-                || !payment.amount().equals(order.getTotal())) {
-            throw new IllegalStateException("Payment data mismatch");
-        }
-        if (processedPayments.contains(payment.id())) {
-            throw new IllegalStateException("Duplicate payment result");
-        }
-        processedPayments.add(payment.id());
-        payments.add(payment);
-        if (payment.status() == PaymentStatus.SUCCESS) {
-            order.markPaid();
-        }
-        return payment;
+        return processor.pay(order);
     }
 
     public List<Order> myOrders() {
@@ -78,13 +60,7 @@ public final class OrderService {
 
     public List<Payment> paymentHistory(String orderId) {
         getOwnOrder(orderId);
-        List<Payment> result = new ArrayList<>();
-        for (Payment payment : payments) {
-            if (payment.orderId().equals(orderId)) {
-                result.add(payment);
-            }
-        }
-        return List.copyOf(result);
+        return processor.history(orderId);
     }
 
     public List<Order> allOrders(OrderStatus status) {

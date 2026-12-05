@@ -11,13 +11,13 @@ import shop.model.Checks;
 import shop.model.Role;
 import shop.model.User;
 
-public final class UserService {
+public final class UserService implements CurrentUser, AdminAccess {
     private final Map<String, User> users = new LinkedHashMap<>();
-    private final PasswordService passwords;
+    private final PasswordHasher passwords;
     private final Map<String, String> recoveryTokens = new HashMap<>();
     private String currentUserId;
 
-    public UserService(PasswordService passwords) {
+    public UserService(PasswordHasher passwords) {
         this.passwords = passwords;
     }
 

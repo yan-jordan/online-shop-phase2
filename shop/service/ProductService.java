@@ -12,7 +12,7 @@ import shop.model.ProductDetails;
 import shop.model.ProductFilter;
 import shop.model.StockChange;
 
-public final class ProductService {
+public final class ProductService implements ProductReader, ProductSearch {
     private final Map<String, Product> products = new LinkedHashMap<>();
     private final Map<String, Category> categories = new LinkedHashMap<>();
     private final List<StockChange> stockChanges = new ArrayList<>();

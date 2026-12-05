@@ -6,14 +6,14 @@ import java.util.UUID;
 import shop.model.Rating;
 import shop.model.Review;
 
-public final class ReviewService {
+public final class ReviewService implements RatingReader {
     private final List<Review> reviews = new ArrayList<>();
     private final List<Rating> ratings = new ArrayList<>();
-    private final UserService users;
-    private final ProductService products;
-    private final OrderService orders;
+    private final CurrentUser users;
+    private final ProductReader products;
+    private final PurchaseHistory orders;
 
-    public ReviewService(UserService users, ProductService products, OrderService orders) {
+    public ReviewService(CurrentUser users, ProductReader products, PurchaseHistory orders) {
         this.users = users;
         this.products = products;
         this.orders = orders;
