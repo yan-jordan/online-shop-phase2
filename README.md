@@ -1,24 +1,43 @@
-# Online Shop — Phase 2
-Java 17 desktop shop (Swing and CLI). Team: Pouya Mehdibeik (40213433), Amirhossein Zamanzadeh (40213418).
+<div dir="rtl">
 
-## Run (macOS/Linux)
+# فروشگاه آنلاین | فاز دوم
+
+فروشگاه دسکتاپ با جاوا ۱۷ و دو رابط Swing و خط فرمان. کاربران می‌توانند محصول پیدا کنند، حساب و نشانی داشته باشند، سفارش بدهند و پرداخت آزمایشی انجام دهند.
+
+## اعضا و تقسیم کار
+
+- **پویا مهدی‌بیک (۴۰۲۱۳۴۳۳)** مسئول کد، پیاده‌سازی و بازآرایی بر اساس SOLID، تست‌ها و یکپارچه‌سازی در GitHub.
+- **امیرحسین زمان‌زاده (۴۰۲۱۳۴۱۸)** بازبینی معماری و نمودارهای UML و آماده‌سازی توضیح معماری و دموی فرایند خرید، خارج از GitHub.
+
+## اجرا در مک و لینوکس
+
+برای اجرای برنامه به JDK 17 یا جدیدتر نیاز دارید. در پوشهٔ اصلی مخزن، سورس را کامپایل کنید و یکی از رابط‌ها را اجرا کنید.
+
+</div>
+
 ```sh
 mkdir -p out
 javac --release 17 -encoding UTF-8 -d out $(find shop -name '*.java')
 java -cp out shop.Main
-# or
+# Swing
 java -cp out shop.gui.ShopGuiMain
 ```
-Windows: run-cli.bat / run-gui.bat. Demo admin: admin@shop.test / admin123. Data is reset on exit.
 
-## Structure
-- shop/model: domain entities and value objects
-- shop/service: application services and interfaces
-- shop/gui, shop/cli: presentation
-- tests: standalone regression harness
-- docs: design PDF and editable DOT diagrams
+<div dir="rtl">
 
-## Verify
+در ویندوز، از فایل‌های `run-cli.bat` یا `run-gui.bat` استفاده کنید. حساب مدیر آزمایشی `admin@shop.test` با رمز `admin123` در دسترس است. داده‌ها با خروج از برنامه پاک می‌شوند.
+
+## ساختار پروژه
+
+- `shop/model` — مدل و اشیای دامنه
+- `shop/service` — سرویس‌ها و واسط‌ها
+- `shop/gui` و `shop/cli` — رابط گرافیکی و خط فرمان
+- `tests` — آزمون‌های بازگشت
+- `docs` — [گزارش طراحی](docs/Phase2-design.pdf) و فایل‌های قابل‌ویرایش DOT و تصویر PNG نمودارها
+
+## اجرای تست‌ها
+
+</div>
 
 ```sh
 mkdir -p out
@@ -26,16 +45,12 @@ javac --release 17 -encoding UTF-8 -d out $(find shop tests -name '*.java')
 java -cp out ShopRegression
 ```
 
-The shop uses in-memory data and simulated payment. Checkout validates available stock,
-and stock changes are administered separately.
+<div dir="rtl">
 
-## Repository
+## رفتار نسخهٔ آزمایشی
 
-[online-shop-phase2](https://github.com/yan-jordan/online-shop-phase2)
+داده‌ها در حافظهٔ فرایند نگه‌داری می‌شوند. پرداخت و بازیابی حساب آزمایشی‌اند. ثبت سفارش موجودی را بررسی می‌کند. تغییر دستی موجودی از بخش مدیریت انجام می‌شود.
 
-The design report is in [docs/Phase2-design.pdf](docs/Phase2-design.pdf).
-Each diagram includes editable DOT source and a rendered PNG.
+[مخزن فروشگاه آنلاین، فاز دوم](https://github.com/yan-jordan/online-shop-phase2)
 
-## Contributions
-- Pouya was responsible for the code, including implementation and SOLID refactoring, regression testing, and GitHub integration.
-- Amirhossein reviewed the architecture and UML and prepared the architecture walkthrough and checkout demonstration offline.
+</div>
